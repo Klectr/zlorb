@@ -7841,7 +7841,8 @@ mod tests {
         let mut child = command.spawn().unwrap();
         let _ = child.wait();
         let mut pid = None;
-        for _ in 0..60 {
+        let pid_deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+        while std::time::Instant::now() < pid_deadline {
             if let Ok(text) = std::fs::read_to_string(&pid_file) {
                 pid = text.trim().parse::<i32>().ok();
                 if pid.is_some() {
@@ -7911,7 +7912,8 @@ mod tests {
         }
         let mut child = command.spawn().unwrap();
         let mut pid = None;
-        for _ in 0..60 {
+        let pid_deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+        while std::time::Instant::now() < pid_deadline {
             if let Ok(text) = std::fs::read_to_string(&pid_file) {
                 pid = text.trim().parse::<i32>().ok();
                 if pid.is_some() {
